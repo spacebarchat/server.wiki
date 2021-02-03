@@ -22,16 +22,24 @@ import { check } from "../../../../util/instanceOf";
 ```
 Now you can use the middleware ``check`` for your routes by calling check with your Body Schema.
 
-A Schema is a Object Structure with key-value objects that checks if the key is an instance of the value (class). You can specify optional parameters if you prefix the key with a ``$`` e.g.: { $captcha: String }, this will make the captcha property in the body optional.
+### Schema
+A Schema is a Object Structure with key-value objects that checks if the supplied body is an instance of the specified class.
+```ts
+{ id: BigInt, roles: [String] }
+```
+_Notice the example used BigInt even if you can't supply bigints with JSON, because it will automatically convert the supplied JSON number/string to a BigInt._
 
-Example:
+#### Optional Parameter
+You can specify optional parameters if you prefix the key with a ``$`` (dollar sign) e.g.: { $captcha: String }, this will make the captcha property in the body optional.
+
+### Example:
 ```ts
 import { check } from "../util/instanceOf";
 const SCHEMA = { username: String, age: Number, $posts: [{ title: String }] }
 app.post("/", check(SCHEMA), (req, res) => {});
 ```
 
-### Check String Length
+### Limit String length
 
 
 ## Throw Errors
