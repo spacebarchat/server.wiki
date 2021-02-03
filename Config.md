@@ -10,7 +10,7 @@ The config should be changeable over the admin discord-dashboard and update in r
 The very first time the server starts, it saves to default config in the database. The next start it will load the config from the database.
 
 ## Getting Started
-You **should not** load and cache the Config in the root of your file and it instead load the config every time you access a value:
+You **should not** ``get()`` the Config in the root of your file and it instead load the config every time you access a value:
 ```js
 // at the top of the file import the Config file from /src/util/Config
 import Config from "/../util/Config";
