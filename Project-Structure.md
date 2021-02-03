@@ -1,5 +1,4 @@
-This repository currently contains the HTTP API and the WebSocket Gateway Server (may later be moved to a separate repository).
-
+This repository currently contains the HTTP API Server
 
 ## Translation
 Additionally we use [i18next](https://www.i18next.com/) to manage translation/localization in _some_ API Responses.
