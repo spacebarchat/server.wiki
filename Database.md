@@ -17,6 +17,29 @@ import db from "../util/Database";
 ```
 and now you can query the database, some examples:
 ```ts
-const user = await db.data.user({ email }).get()
+const user: User = await db.data.user({ email }).get()
 await db.data.users.push(user);
 ```
+
+## Models
+We don't have any mongoose Database Models, but we have [TypeScript Interfaces](https://www.typescriptlang.org/docs/handbook/interfaces.html).
+
+They are located in ``/src/models/``.
+
+If you query or update the Database you must comply with the TypeScript interface schemas.
+So annotate your variables with the corresponding interfaces:
+```ts
+import { Role } from "/src/models/Role"
+
+const role: Role = {
+	color: 0;
+	hoist: true;
+	managed: false;
+	mentionable: true;
+	name: "Admin";
+	permissions: 8;
+	position: 1;
+}
+```
+
+To add your own Database Model, create a new file and export the interface
