@@ -18,7 +18,7 @@ Import the Config:
 import Config from "/../util/Config";
 ```
 
-In your route:
+Access the Config in your route:
 ```js
 router.get("/", (req: Request, res: Response) => {
     // call Config.get() to get the whole config object and then just access the property you want
