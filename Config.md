@@ -10,12 +10,15 @@ The config should be changeable over the admin discord-dashboard and update in r
 The very first time the server starts, it saves to default config in the database. The next start it will load the config from the database.
 
 ## Getting Started
-You **should not** ``get()`` the Config in the root of your file and it instead load the config every time you access a value:
+You **should not** ``get()`` the Config in the root of your file and it instead load the config every time you access a value
+
+Import the Config:
 ```js
 // at the top of the file import the Config file from /src/util/Config.ts
 import Config from "/../util/Config";
 ```
-later in your route:
+
+In your route:
 ```js
 router.get("/", (req: Request, res: Response) => {
     // call Config.get() to get the whole config object and then just access the property you want
@@ -23,7 +26,7 @@ router.get("/", (req: Request, res: Response) => {
 });
 ```
 
-``Config.get()`` returns the current config object
+``Config.get()`` returns the current config object and is not expensive at all
 
 ## Add own values to the Config
 The Config is located in ``/src/util/Constants.ts`` and exports a ``interface DefaultOptions`` and a ``const DefaultOptions`` object with reasonable default values.
