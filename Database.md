@@ -27,19 +27,17 @@ We don't have any mongoose Database Models, but we have [TypeScript Interfaces](
 They are located in ``/src/models/``.
 
 If you query or update the Database you must comply with the TypeScript interface schemas.
-So annotate your variables with the corresponding interfaces:
-```ts
-import { Role } from "/src/models/Role"
+So annotate your variables with the corresponding interfaces.
 
-const role: Role = {
-	color: 0;
-	hoist: true;
-	managed: false;
-	mentionable: true;
-	name: "Admin";
-	permissions: 8;
-	position: 1;
+To add your own Database Model, create a new file and export the interface:
+```ts
+export interface Role {
+	color: number;
+	hoist: boolean;
+	managed: boolean;
+	mentionable: boolean;
+	name: string;
+	permissions: bigint;
+	position: number;
 }
 ```
-
-To add your own Database Model, create a new file and export the interface
