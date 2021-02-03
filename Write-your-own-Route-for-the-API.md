@@ -1,0 +1,1 @@
+All routes are located in the directory ``/src/routes/`` and are loaded on start
