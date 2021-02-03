@@ -32,14 +32,18 @@ _Notice the example used BigInt even if you can't supply bigints with JSON, beca
 #### Optional Parameter
 You can specify optional parameters if you prefix the key with a ``$`` (dollar sign) e.g.: { $captcha: String }, this will make the captcha property in the body optional.
 
+### Limit String length
+Additionally import the class Length from instanceOf and specify the type by making a new Length Object taking following paramters:
+```ts
+new Length(min: number, max: number, type);
+```
+
 ### Example:
 ```ts
 import { check } from "../util/instanceOf";
-const SCHEMA = { username: String, age: Number, $posts: [{ title: String }] }
+const SCHEMA = { username: new Length(2, 32, String), age: Number, $posts: [{ title: String }] }
 app.post("/", check(SCHEMA), (req, res) => {});
 ```
-
-### Limit String length
 
 
 ## Throw Errors
