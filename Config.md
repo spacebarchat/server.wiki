@@ -5,7 +5,7 @@ The config should have reasonable defaults similar to discord.
 
 Only in special cases it should require a third party config value.
 
-The config should be changeable over the admin discord-dashboard and update in realtime without the need to change the servers
+The config should be changeable over the admin discord-dashboard and update in realtime without the need to restart the servers
 
 The very first time the server starts, it saves to default config in the database. The next start it will load the config from the database.
 
