@@ -1,4 +1,4 @@
-## Contribution
+## Requirements
 You should be familiar with:
 - [Git](https://git-scm.com/)
 - [NodeJS](https://nodejs.org/)
