@@ -1,4 +1,3 @@
-# General
 This repository currently contains the HTTP API and the WebSocket Gateway Server (may later be moved to a separate repository).
 
 
