@@ -3,9 +3,8 @@ You should be familiar with:
 - [Git](https://git-scm.com/)
 - [NodeJS](https://nodejs.org/)
 - [TypeScript](https://www.typescriptlang.org/)
-- [Lambert-DB](https://www.npmjs.com/package/lambert-db) (easy database abstraction layer)
 
-and the technologies we use for Gateway/API
+and the technologies we use for the API.
 
 ### Getting Started
 Clone the Repository:
