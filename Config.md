@@ -36,3 +36,5 @@ To add your own values to the config, add the properties to the ``interface`` wi
 Also you don't need to worry about updating "old config versions", because new values will automatically be synced with the database.
 
 Note, however, that if the database already has a default value it won't update it.
+
+### [> Next Page](Database)
