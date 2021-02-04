@@ -5,6 +5,8 @@ The [lambert-db](https://www.npmjs.com/package/lambert-db) library design facili
 
 Also it only get/set the necessary data for the operations and not the whole table unlike quick.db.
 
+We use BigInt's for ids instead of strings because of a better performance. _Note that they will get encoded if you send them_
+
 ## Documentation
 Have a look at the database documentation to get familiar with the lambert-db API. _I promise its easy ;)_
 
