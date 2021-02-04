@@ -42,7 +42,7 @@ _Notice the example used BigInt even if you can't supply bigints with JSON, beca
 _Also if you want to check for an array of, just pust the type inside ``[]``_ 
 
 #### Optional Parameter
-You can specify optional parameters if you prefix the key with a ``$`` (dollar sign) e.g.: { $captcha: String }, this will make the captcha property in the body optional.
+You can specify optional parameters if you prefix the key with a ``$`` (dollar sign) e.g.: ``{ $captcha: String }``, this will make the captcha property in the body optional.
 
 #### Limit String length
 Additionally import the class Length from instanceOf and specify the type by making a new Length Object taking following paramters:
