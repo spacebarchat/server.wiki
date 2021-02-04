@@ -1,9 +1,11 @@
 Welcome to the Discord Open Source API Server wiki!
+[Status Overview](https://github.com/discord-open-source/discord-server/projects/2)
 
 This is a complete one-on-on clone of the discord api written in TypeScript.
 
-[Project Board](https://github.com/discord-open-source/discord-server/projects/2)
+## Installation
+The API is not yet finished
 
-We use [express](https://expressjs.com/) for the HTTP Server and 
-[lambert-server](https://www.npmjs.com/package/lambert-server) for route handling and body validation (customized).
+## Contribution
+If want to help developing go ahead and read the [Contribution Guide](../Contribution/)
 
