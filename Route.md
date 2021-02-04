@@ -47,6 +47,7 @@ You can specify optional parameters if you prefix the key with a ``$`` (dollar s
 #### Limit String length
 Additionally import the class ``Length`` from instanceOf and specify the type by making a new ``Length`` Object taking following parameters:
 ```ts
+import { Length } from "../util/instanceOf";
 const min = 2;
 const max = 32;
 const type = String;
@@ -55,7 +56,7 @@ const type = String;
 
 ### Example:
 ```ts
-import { check } from "../util/instanceOf";
+import { check, Length } from "../util/instanceOf";
 const SCHEMA = { username: new Length(2, 32, String), age: Number, $posts: [{ title: String }] }
 app.post("/", check(SCHEMA), (req, res) => {});
 ```
