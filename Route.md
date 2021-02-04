@@ -51,6 +51,7 @@ import { Length } from "../util/instanceOf";
 const min = 2;
 const max = 32;
 const type = String;
+
 { username: new Length(min: number, max: number, type) }
 ```
 
