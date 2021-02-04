@@ -1,26 +1,36 @@
+## General
 All routes are located in the directory ``/src/routes/`` and are loaded on start by a the [lambert-server](https://www.npmjs.com/package/lambert-server) package.
 
 The HTTP API path is generated automatically based on the folder structure, so it is important that you name your files accordingly.
 
-If you want to use URL Params like :id in e.g. /users/:id you need to use #  instead of colons for the folder/filename, because of file naming issues on windows.
+If you want to use URL Params like ``:id`` in e.g. ``/users/:id`` you need to use ``#`` instead of ``:`` for the folder/filename, because of file naming issues on windows.
 
-index.ts files **won't** serve /api/index and instead alias the parent folder e.g. /api/
+``index.ts`` files **won't** serve ``/api/index`` and instead alias the parent folder e.g. ``/api/``
 
-your file needs to default export a [express.Router()](https://expressjs.com/de/4x/api.html#router):
+Your file needs to default export a [express.Router()](https://expressjs.com/de/4x/api.html#router):
 ```ts
 import { Router } from express
-export default const router = Router();
+const router = Router();
+export default router;
 ```
-now you can just use any regular express function on the router variable.
+Now you can just use any regular express function on the router variable e.g:
+```ts
+router.get("/", (req, res) => {});
+router.post("/", (req, res) => {});
+router.get("/members", (req, res) => {});
+```
 
 ## Body Validation
 We use a custom body validation logic from lambert-server to check if the JSON body is valid.
 
-To import the function from /src/utils/instanceOf.ts use:
+To import the function from ``/src/utils/instanceOf.ts`` use:
 ```ts
 import { check } from "../../../../util/instanceOf";
 ```
-Now you can use the middleware ``check`` for your routes by calling check with your Body Schema.
+Now you can use the [middleware](http://expressjs.com/en/guide/using-middleware.html) ``check`` for your routes by calling check with your Body Schema.
+```ts
+router.post("/", check(...), (req,res) => {});
+```
 
 ### Schema
 A Schema is a Object Structure with key-value objects that checks if the supplied body is an instance of the specified class.
@@ -28,6 +38,8 @@ A Schema is a Object Structure with key-value objects that checks if the supplie
 { id: BigInt, roles: [String] }
 ```
 _Notice the example used BigInt even if you can't supply bigints with JSON, because it will automatically convert the supplied JSON number/string to a BigInt._
+
+_Also if you want to check for an array of, just pust the type inside ``[]``_ 
 
 #### Optional Parameter
 You can specify optional parameters if you prefix the key with a ``$`` (dollar sign) e.g.: { $captcha: String }, this will make the captcha property in the body optional.
