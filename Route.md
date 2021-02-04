@@ -23,9 +23,9 @@ router.get("/members", (req, res) => {});
 ## Body Validation
 We use a custom body validation logic from lambert-server to check if the JSON body is valid.
 
-To import the function from ``/src/utils/instanceOf.ts`` use:
+To import the function from ``/src/util/instanceOf.ts`` use:
 ```ts
-import { check } from "../../../../util/instanceOf";
+import { check } from "/src/util/instanceOf";
 ```
 Now you can use the [middleware](http://expressjs.com/en/guide/using-middleware.html) ``check`` for your routes by calling check with your Body Schema.
 ```ts
@@ -47,7 +47,7 @@ You can specify optional parameters if you prefix the key with a ``$`` (dollar s
 #### Limit String length
 Additionally import the class ``Length`` from instanceOf and specify the type by making a new ``Length`` Object taking following parameters:
 ```ts
-import { Length } from "../util/instanceOf";
+import { Length } from "/src/util/instanceOf";
 const min = 2;
 const max = 32;
 const type = String;
@@ -57,11 +57,48 @@ const type = String;
 
 ### Example:
 ```ts
-import { check, Length } from "../util/instanceOf";
+import { check, Length } from "/src/util/instanceOf";
 const SCHEMA = { username: new Length(2, 32, String), age: Number, $posts: [{ title: String }] }
 app.post("/", check(SCHEMA), (req, res) => {});
 ```
 
 
 ## Throw Errors
+If the body validation fails it will automatically throw an error.
 
+The ``errors`` structure is a key-value Object describing what field contained the error:
+```json
+{
+    "code": 50035,
+    "message": "Invalid Form Body",
+    "errors": {
+        "email": {
+            "_errors": [
+                {
+                    "message": "Email is already registered",
+                    "code": "EMAIL_ALREADY_REGISTERED"
+                }
+            ]
+        },
+        "username": {
+            "_errors": [
+                {
+                    "message": "Must be between 2 - 32 in length",
+                    "code": "BASE_TYPE_BAD_LENGTH"
+                }
+            ]
+        }
+    }
+}
+```
+
+To manually throw a ``FieldError`` import ``FieldErrors``
+```ts
+import { FieldErrors } from /src/util/instanceOf
+```
+To make sure your errors are understood in all languages translate it with [i18next](https://www.i18next.com/) and ``req.t``
+
+So after you have checked the field is invalid throw the ``FieldErrors``
+```ts
+throw FieldErrors(( login: { message: req.t("auth:login.INVALID_LOGIN"), code: "INVALID_LOGIN" }});
+```
