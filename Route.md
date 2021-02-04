@@ -96,7 +96,7 @@ To manually throw a ``FieldError`` import ``FieldErrors``
 ```ts
 import { FieldErrors } from /src/util/instanceOf
 ```
-To make sure your errors are understood in all languages translate it with [i18next](https://www.i18next.com/) and ``req.t``
+To make sure your errors are understood in all languages translate it with [i18next](https://www.i18next.com/translation-function/essentials) and ``req.t``
 
 So after you have checked the field is invalid throw the ``FieldErrors``
 ```ts
