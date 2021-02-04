@@ -25,5 +25,3 @@ npm start
 **Vscode:**
 The Launch file configuration is in ``./vscode/launch.json``,
 so you can just debug the server by pressing ``F5`` or the ``> Launch Server`` button
-
-### [> Next Page](Project-Structure)
