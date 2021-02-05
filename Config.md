@@ -29,7 +29,7 @@ router.get("/", (req: Request, res: Response) => {
 ``Config.get()`` returns the current config object and is not expensive at all
 
 ## Add own values to the Config
-The default Config is located in ``/src/util/Constants.ts`` and exports a ``interface DefaultOptions`` and a ``const DefaultOptions`` object with reasonable default values.
+The default Config is located in ``/src/util/Config.ts`` and exports a ``interface DefaultOptions`` and a ``const DefaultOptions`` object with reasonable default values.
 
 To add your own values to the config, add the properties to the ``interface`` with corresponding types and add default values to ``const DefaultOptions``.
 
