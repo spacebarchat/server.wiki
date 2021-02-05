@@ -13,9 +13,9 @@ Have a look at the database documentation to get familiar with the lambert-db AP
 https://www.npmjs.com/package/lambert-db
 
 ## Getting Started
-Import the Database file located in ``/src/util/Database.ts`` under the hood we use MongoDB, but you don't need to know anything about it.
+Import the Database file located in the package ``discord-server-util`` under the hood we use MongoDB, but you don't need to know anything about it.
 ```ts
-import db from "../util/Database";
+import { db } from "discord-server-util";
 ```
 and now you can query the database, here are some examples:
 ```ts
