@@ -20,6 +20,12 @@ router.post("/", (req, res) => {});
 router.get("/members", (req, res) => {});
 ```
 
+## Authentication
+Every request must contain the authorization header except the ``/login`` and ``/register`` route.
+
+To access the user id for the token of the request use ``req.userid`` 
+
+
 ## Body Validation
 We use a custom body validation logic from lambert-server to check if the JSON body is valid.
 
