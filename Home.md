@@ -1,4 +1,4 @@
-Welcome to the Discord Open Source API Server wiki!
+Welcome to the Fosscord API Server wiki!
 [Status Overview](https://github.com/discord-open-source/discord-api/projects/2)
 
 This is a complete one-on-on clone of the discord api written in TypeScript.
