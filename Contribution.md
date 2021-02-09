@@ -9,8 +9,8 @@ and the technologies we use for the API.
 ### Getting Started
 Clone the Repository:
 ```bash
-git clone https://github.com/discord-open-source/discord-server
-cd discord-server
+git clone https://github.com/fosscord/fosscord-server
+cd fosscord-server
 ```
 #### Install (dev)dependencies:
 ```bash
