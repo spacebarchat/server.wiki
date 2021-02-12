@@ -4,10 +4,9 @@ We create [mongoose](http://mongoosejs.com/) models and typescript interfaces fo
 We use BigInt's for ids instead of strings because of a better performance. _Note that they will get encoded if you send them_
 
 ## Documentation
-Have a look at the mongoose documentation to get familiar with the API. 
+Have a look at the mongoose documentation to get familiar with it: https://mongoosejs.com/docs/
 
-https://mongoosejs.com/docs/
-https://youtu.be/WDrU305J1yw
+or watch this tutorial: https://youtu.be/WDrU305J1yw
 
 ## Getting Started
 ```ts
