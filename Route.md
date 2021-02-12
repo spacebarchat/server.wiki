@@ -45,7 +45,7 @@ A Schema is a Object Structure with key-value objects that checks if the supplie
 ```
 _Notice the example used BigInt even if you can't supply bigints with JSON, because it will automatically convert the supplied JSON number/string to a BigInt._
 
-_Also if you want to check for an array of, just pust the type inside ``[]``_ 
+_Also if you want to check for an array of, just put the type inside ``[]``_ 
 
 #### Optional Parameter
 You can specify optional parameters if you prefix the key with a ``$`` (dollar sign) e.g.: ``{ $captcha: String }``, this will make the captcha property in the body optional.
@@ -60,6 +60,7 @@ const type = String;
 
 { username: new Length(min: number, max: number, type) }
 ```
+this will limit the maximum string length to the ``min`` and ``max`` value.
 
 ### Example:
 ```ts
@@ -107,4 +108,47 @@ To make sure your errors are understood in all languages translate it with [i18n
 So after you have checked the field is invalid throw the ``FieldErrors``
 ```ts
 throw FieldErrors(( login: { message: req.t("auth:login.INVALID_LOGIN"), code: "INVALID_LOGIN" }});
+```
+
+## Emit events
+Most Routes modify the database and therefore need to inform the clients with events for data changes.
+
+_(Events are stored in a MongoDB Event Store collection and distributed to the individual gateway servers)_
+
+You can find all events on the [discord docs page](https://discord.com/developers/docs/topics/gateway#commands-and-events)
+
+To emit an event import the ``emitEvent`` function from ``/src/util/Event.ts``
+```ts
+import { emitEvent } from "./../../../util/Event";
+```
+this will take a the following parameters:
+```ts
+{
+	guild?: bigint; // specify this if this event should be sent to all guild members
+	channel?: bigint; // specify this if this event should be sent to all channel members (e.g. group dm)
+	user?: bigint; // specify this if this event should be sent to the specific user
+	event: string; // the EVENTNAME, you can find all gateway event names in the fosscord-server-util Events file
+	data?: any; // event payload data
+}
+```
+
+For easy intellisense, annotate the parameter with the corresponding Event interface from ``fosscord-server-util``:
+```ts
+import { GuildDeleteEvent } from "fosscord-server-util";
+
+emitEvent({...} as GuildDeleteEvent);
+// or with <> brackets:
+emitEvent(<GuildDeleteEvent>{...});
+```
+
+### Example
+Putting it all together:
+```ts
+await emitEvent({
+	event: "GUILD_DELETE",
+	data: {
+		id: guildID,
+	},
+	guild_id: guildID,
+} as GuildDeleteEvent);
 ```
