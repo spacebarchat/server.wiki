@@ -14,8 +14,11 @@ import mongoose from "mongoose";
 ```
 and now you can query the database, here are some examples:
 ```ts
-const user: User = await db.data.user({ email }).get()
-await db.data.users.push(user);
+import { GuildModel} from "fosscord-server-util";
+
+await new GuildModel({ ... }).save();
+
+const guild = await GuildModel.findOne({id: ...}).exec();
 ```
 
 ## Models
