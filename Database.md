@@ -66,9 +66,9 @@ import { emitEvent } from "./../../../util/Event";
 this will take a the following parameters:
 ```ts
 {
-	guild?: bigint; // specify this if this event should be sent to all guild members
-	channel?: bigint; // specify this if this event should be sent to all channel members (e.g. group dm)
-	user?: bigint; // specify this if this event should be sent to the specific user
+	guild_id?: bigint; // specify this if this event should be sent to all guild members
+	channel_id?: bigint; // specify this if this event should be sent to all channel members (e.g. group dm)
+	user_id?: bigint; // specify this if this event should be sent to the specific user
 	event: string; // the EVENTNAME, you can find all gateway event names in the fosscord-server-util Events file
 	data?: any; // event payload data
 }
