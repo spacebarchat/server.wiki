@@ -3,4 +3,5 @@
 ### [3. Project Structure](Project-Structure)
 ### [4. Config](Config)
 ### [5. Database](Database)
-### [6. Route](Route)
+### [6. Route](Permission)
+### [7. Route](Route)
