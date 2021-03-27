@@ -12,7 +12,7 @@ The very first time the server starts, it saves to default config in the databas
 ## Getting Started
 You **should not** ``get()`` the Config in the root of your file and it instead load the config every time you access a value
 
-Import the Config:
+Import the file:
 ```js
 // at the top of the file import the Config file from /src/util/Config.ts
 import Config from "/../util/Config";
