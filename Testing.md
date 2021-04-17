@@ -1,6 +1,6 @@
 # Testing
 ## Testing the api manually
-### 1.: Follow the setup instructions [here](https://github.com/fosscord/fosscord.git)
+### 1.: Follow the setup instructions [here](https://github.com/fosscord/fosscord/tree/main/scripts/setup)
 
 ### 2.: Navigate to the Gateway; install packages and run npm start
 ```
