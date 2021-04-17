@@ -1,5 +1,5 @@
 ### [1. Home](Home)
-### [2. Contribution](Contribution)
+### [2. Contributing](Contributing)
 ### [3. Project Structure](Project-Structure)
 ### [4. Config](Config)
 ### [5. Database](Database)
