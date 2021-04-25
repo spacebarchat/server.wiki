@@ -41,9 +41,9 @@ router.post("/", check(...), (req,res) => {});
 ### Schema
 A Schema is a Object Structure with key-value objects that checks if the supplied body is an instance of the specified class.
 ```ts
-{ id: BigInt, roles: [String] }
+{ id: String, roles: [String] }
 ```
-_Notice the example used BigInt even if you can't supply bigints with JSON, because it will automatically convert the supplied JSON number/string to a BigInt._
+_Notice if you use e.g. BigInt even if you can't supply it with JSON, it will automatically convert the supplied JSON number/string to a BigInt._
 
 _Also if you want to check for an array of, just put the type inside ``[]``_ 
 
