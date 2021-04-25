@@ -4,7 +4,7 @@ import { getPermission } from "fosscord-server-util"
 ```
 The first argument is the userid the second the guildid and the third channelid if you want to receive the permission for a certain channel.
 ```ts
-getPermission(user_id: bigint, guild_id: bigint, channel_id?: bigint): Promise<Permissions>;
+getPermission(user_id: string, guild_id: string, channel_id?: string): Promise<Permissions>;
 ```
 ### Example
 ```ts
