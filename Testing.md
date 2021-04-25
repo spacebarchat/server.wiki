@@ -17,6 +17,6 @@ npm start
 ```
 
 ### 4.:
-navigate to `localhost:3000`
+navigate to `localhost:1000`
 
 test your changes manually using the client
