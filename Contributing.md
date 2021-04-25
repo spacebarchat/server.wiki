@@ -3,6 +3,7 @@ You should be familiar with:
 - [Git](https://git-scm.com/)
 - [NodeJS](https://nodejs.org/)
 - [TypeScript](https://www.typescriptlang.org/)
+- [Mongoose](https://mongoosejs.com/)
 
 and the technologies we use for the API.
 
