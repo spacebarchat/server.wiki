@@ -2,7 +2,7 @@
 ### [2. Contributing](Contributing)
 ### [3. Project Structure](Project-Structure)
 ### [4. Config](Config)
-### [5. Database](Database)
+### [5. Database](https://github.com/fosscord/fosscord-server-util/wiki/Database)
 ### [6. Permission](https://github.com/fosscord/fosscord-server-util/wiki/Permission)
 ### [7. Testing](Testing) 
 ### [8. Route](Route)
