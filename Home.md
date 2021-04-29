@@ -4,6 +4,8 @@ Welcome to the Fosscord API Server wiki!
 
 This is a complete one-on-on clone of the discord api written in TypeScript.
 
+For documentation head over to the discord [docs](https://discord.dev).
+
 ## Installation
 The API is not yet finished
 
