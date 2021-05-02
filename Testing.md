@@ -19,4 +19,4 @@ npm start
 ### 4.:
 navigate to `localhost:3001`
 
-test your changes manually using the client
+test your changes manually on localhost
