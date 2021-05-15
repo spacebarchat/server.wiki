@@ -16,7 +16,6 @@ cd fosscord-api
 #### Install (dev)dependencies:
 ```bash
 npm install
-npm install --only=dev
 ```
 #### Starting:
 ```
